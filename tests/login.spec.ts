@@ -22,6 +22,6 @@ test.describe('Login', () => {
     test('login fails with blank password', async ({ page }) => {
         await page.getByLabel('Email address').fill('not-reg@example.com');
         await page.getByRole('button', { name: 'Login' }).click();
-        await expect(page.getByText('Password is required')).toBeVisible();
+        await expect(page.getByTestId('password-error')).toHaveText('Password is required');
     });
 });
