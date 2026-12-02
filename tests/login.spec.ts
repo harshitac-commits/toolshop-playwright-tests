@@ -1,27 +1,26 @@
 import { test, expect } from '@playwright/test';
+import { LoginPage } from '../pages/LoginPage';
 
 test.describe('Login', () => {
+    let loginPage: LoginPage;
+
     test.beforeEach(async ({ page }) => {
-        await page.goto('/auth/login');
+        loginPage = new LoginPage(page);
+        await loginPage.goto();
     });
 
     test('customer can log in with valid credentials', async ({ page }) => {
-        await page.getByLabel('Email address').fill('hp.playwright.login@example.com');
-        await page.getByTestId('password').fill('_Test1234@HP');
-        await page.getByRole('button', { name: 'Login' }).click();
+        await loginPage.login('hp.playwright.login@example.com', '_Test1234@HP');
         await expect(page.getByRole('heading', { name: 'My account' })).toBeVisible();
     });
 
-    test('login fails with an unregistered user', async ({ page }) => {
-        await page.getByLabel('Email address').fill('not-reg@example.com');
-        await page.getByTestId('password').fill('Test1234');
-        await page.getByRole('button', { name: 'Login' }).click();
-        await expect(page.getByTestId('login-error')).toHaveText('Invalid email or password');
+    test('login fails with an unregistered user', async () => {
+        await loginPage.login('not-reg@example.com', 'Test1234');
+        await expect(loginPage.loginError).toHaveText('Invalid email or password');
     });
 
-    test('login fails with blank password', async ({ page }) => {
-        await page.getByLabel('Email address').fill('not-reg@example.com');
-        await page.getByRole('button', { name: 'Login' }).click();
-        await expect(page.getByTestId('password-error')).toHaveText('Password is required');
+    test('login fails with blank password', async () => {
+        await loginPage.login('not-reg@example.com', '');
+        await expect(loginPage.passwordError).toHaveText('Password is required');
     });
 });
