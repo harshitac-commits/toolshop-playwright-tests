@@ -10,7 +10,12 @@ test.describe('Login', () => {
     });
 
     test('customer can log in with valid credentials', async ({ page }) => {
-        await loginPage.login('hp.playwright.login@example.com', '_Test1234@HP');
+        const email = process.env.TEST_USER_EMAIL;
+        const password = process.env.TEST_USER_PASSWORD;
+        if (!email || !password) {
+            throw new Error('Missing TEST_USER_EMAIL or TEST_USER_PASSWORD in .env');
+        }
+        await loginPage.login(email, password);
         await expect(page.getByRole('heading', { name: 'My account' })).toBeVisible();
     });
 
