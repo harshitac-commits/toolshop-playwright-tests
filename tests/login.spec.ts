@@ -10,6 +10,7 @@ test.describe('Login', () => {
     });
 
     test('customer can log in with valid credentials', async ({ page }) => {
+        test.skip(!!process.env.CI, 'Site bot protection blocks CI runners on /account');
         const email = process.env.TEST_USER_EMAIL;
         const password = process.env.TEST_USER_PASSWORD;
         if (!email || !password) {
