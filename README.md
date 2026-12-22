@@ -1,2 +1,2 @@
 # toolshop-playwright-tests
-Writing playwright tests for my project
+[![Playwright Tests](https://github.com/harshitac-commits/toolshop-playwright-tests/actions/workflows/playwright.yml/badge.svg)](https://github.com/harshitac-commits/toolshop-playwright-tests/actions/workflows/playwright.yml)
