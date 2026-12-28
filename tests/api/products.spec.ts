@@ -31,5 +31,11 @@ test('GET /products/{id} returns the requested product', async ({ request }) => 
 
     expect(product.id).toBe(expectedProduct.id);
     expect(product.name).toBe(expectedProduct.name);
+});
 
+test('GET /products/{id} returns 404 for an unknown product', async ({ request }) => {
+    const response = await request.get('https://api.practicesoftwaretesting.com/products/01AAAAAAAAAAAAAAAAAAAAAAAA');
+    expect(response.status()).toBe(404);
+    const body = await response.json();
+    expect(body.message).toBe('Requested item not found');
 });
