@@ -17,3 +17,19 @@ test('GET /products returns a paginated list', async ({ request }) => {
     expect(firstProduct).toHaveProperty('name');
     expect(typeof firstProduct.price).toBe('number');
 });
+
+test('GET /products/{id} returns the requested product', async ({ request }) => {
+    const listResponse = await request.get('https://api.practicesoftwaretesting.com/products');
+    await expect(listResponse).toBeOK();
+
+    const list = await listResponse.json();
+    const expectedProduct = list.data[0];
+
+    const response = await request.get(`https://api.practicesoftwaretesting.com/products/${expectedProduct.id}`);
+    await expect(response).toBeOK();
+    const product = await response.json();
+
+    expect(product.id).toBe(expectedProduct.id);
+    expect(product.name).toBe(expectedProduct.name);
+
+});
