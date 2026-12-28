@@ -21,8 +21,8 @@ test.describe('Search', () => {
     test('search with no matches shows a no-results message', async () => {
         const searchText = 'zhe';
         await homePage.search(searchText);
-        await expect(homePage.productNames).toHaveCount(0);
         await expect(homePage.noResultMessage).toHaveText('There are no products found.');
+        await expect(homePage.productNames).toHaveCount(0);
     });
 
 
