@@ -34,3 +34,26 @@ test('POST /users/login rejects invalid credentials', async ({ request }) => {
     expect(body).not.toHaveProperty('access_token');
 
 });
+
+test('GET /users/me returns the logged-in user', async ({ request }) => {
+    test.skip(!!process.env.CI, 'Test user is wiped daily; needs API registration first');
+    const email = process.env.TEST_USER_EMAIL;
+    const password = process.env.TEST_USER_PASSWORD;
+    if (!email || !password) {
+        throw new Error('Missing email or password in .env');
+    }
+
+    const response = await request.post('https://api.practicesoftwaretesting.com/users/login', {
+        data: { email, password },
+    });
+    await expect(response).toBeOK();
+    const body = await response.json();
+    const token = body.access_token;
+
+    const meResponse = await request.get('https://api.practicesoftwaretesting.com/users/me', {
+        headers: { Authorization: `Bearer ${token}` },
+    });
+    await expect(meResponse).toBeOK();
+    const meBody = await meResponse.json();
+    expect(meBody.email).toBe(email);
+});
