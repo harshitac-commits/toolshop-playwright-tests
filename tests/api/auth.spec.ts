@@ -57,3 +57,13 @@ test('GET /users/me returns the logged-in user', async ({ request }) => {
     const meBody = await meResponse.json();
     expect(meBody.email).toBe(email);
 });
+
+test('GET /users/me rejects a request without a token', async ({ request }) => {
+    const meResponse = await request.get('https://api.practicesoftwaretesting.com/users/me');
+    expect(meResponse.status()).toBe(401);
+
+    const meBody = await meResponse.json();
+    expect(meBody.message).toBe('Unauthorized');
+    expect(meBody).not.toHaveProperty('email');
+
+});
